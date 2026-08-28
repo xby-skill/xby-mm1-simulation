@@ -1,0 +1,39 @@
+{
+  "name": "xby-mm1-simulation",
+  "version": "1.0.0",
+  "description": "一个用于M/M/1和M/M/c队列系统模拟和分析的Model Context Protocol服务器，提供全面的资源、工具和提示。",
+  "keywords": [
+    "xby-mm1-simulation",
+    "xby",
+    "mm1",
+    "simulation",
+    "队列",
+    "模拟",
+    "服务"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "cordis.patch.yml"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xby_skill/xby-mm1-simulation.git"
+  },
+  "homepage": "",
+  "bugs": {
+    "url": "https://github.com/xby_skill/xby-mm1-simulation/issues"
+  },
+  "author": "",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
