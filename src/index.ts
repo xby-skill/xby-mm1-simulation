@@ -174,21 +174,7 @@ export function apply(ctx: Context, config?: Record<string, any>) {
   ctx.tools.register(
     defineTool({
       name: 'validate_config',
-      description: 'Validate M/M/1 configuration parameters
-
-Checks parameter validity and system stability condition.
-
-Args:
-    arrival_rate: Customer arrival rate (λ)
-    service_rate: Service rate (μ)
-    simulation_time: Simulation duration
-
-Returns:
-    Dictionary with validation result:
-        - valid: bool
-        - errors: List[str] (if any)
-        - warnings: List[str] (if any)
-        - utilization: float (if valid)',
+      description: 'Validate M/M/1 configuration parameters\n\nChecks parameter validity and system stability condition.\n\nArgs:\n    arrival_rate: Customer arrival rate (λ)\n    service_rate: Service rate (μ)\n    simulation_time: Simulation duration\n\nReturns:\n    Dictionary with validation result:\n        - valid: bool\n        - errors: List[str] (if any)\n        - warnings: List[str] (if any)\n        - utilization: float (if valid)',
       parameters: {
       arrival_rate: {
           type: 'number',
@@ -223,24 +209,7 @@ Returns:
   ctx.tools.register(
     defineTool({
       name: 'calculate_metrics',
-      description: 'Calculate theoretical M/M/1 performance metrics
-
-Uses exact formulas to compute steady-state performance.
-
-Args:
-    arrival_rate: λ (customers per time unit)
-    service_rate: μ (customers per time unit)
-
-Returns:
-    Dictionary of theoretical metrics:
-        - utilization: ρ = λ/μ
-        - avg_queue_length: L_q = ρ²/(1-ρ)
-        - avg_num_in_system: L = ρ/(1-ρ)
-        - avg_waiting_time: W_q
-        - avg_system_time: W
-
-Raises:
-    ValueError: If system is unstable (λ >= μ)',
+      description: 'Calculate theoretical M/M/1 performance metrics\n\nUses exact formulas to compute steady-state performance.\n\nArgs:\n    arrival_rate: λ (customers per time unit)\n    service_rate: μ (customers per time unit)\n\nReturns:\n    Dictionary of theoretical metrics:\n        - utilization: ρ = λ/μ\n        - avg_queue_length: L_q = ρ²/(1-ρ)\n        - avg_num_in_system: L = ρ/(1-ρ)\n        - avg_waiting_time: W_q\n        - avg_system_time: W\n\nRaises:\n    ValueError: If system is unstable (λ >= μ)',
       parameters: {
       arrival_rate: {
           type: 'number',
@@ -271,22 +240,7 @@ Raises:
   ctx.tools.register(
     defineTool({
       name: 'run_simulation',
-      description: 'Run M/M/1 queue simulation using SimPy
-
-Executes discrete event simulation and returns performance metrics.
-
-Args:
-    arrival_rate: λ (customers per time unit)
-    service_rate: μ (customers per time unit)
-    simulation_time: Duration of simulation
-    random_seed: Random seed for reproducibility
-
-Returns:
-    Dictionary with:
-        - simulation_metrics: Dict of simulated values
-        - theoretical_metrics: Dict of exact values
-        - comparison: Comparison analysis
-        - config: Simulation configuration used',
+      description: 'Run M/M/1 queue simulation using SimPy\n\nExecutes discrete event simulation and returns performance metrics.\n\nArgs:\n    arrival_rate: λ (customers per time unit)\n    service_rate: μ (customers per time unit)\n    simulation_time: Duration of simulation\n    random_seed: Random seed for reproducibility\n\nReturns:\n    Dictionary with:\n        - simulation_metrics: Dict of simulated values\n        - theoretical_metrics: Dict of exact values\n        - comparison: Comparison analysis\n        - config: Simulation configuration used',
       parameters: {
       arrival_rate: {
           type: 'number',
@@ -325,27 +279,13 @@ Returns:
   ctx.tools.register(
     defineTool({
       name: 'compare_results',
-      description: 'Compare simulation results with theoretical values
-
-Analyzes accuracy of simulation by comparing against exact formulas.
-
-Args:
-    simulation_metrics: Dictionary of simulated performance metrics
-    arrival_rate: λ used in simulation
-    service_rate: μ used in simulation
-
-Returns:
-    Comparison analysis with:
-        - comparisons: Per-metric comparison
-        - mean_abs_error_pct: Average error
-        - max_error_pct: Maximum error
-        - within_10pct: bool
-        - accuracy_grade: Quality assessment',
+      description: 'Compare simulation results with theoretical values\n\nAnalyzes accuracy of simulation by comparing against exact formulas.\n\nArgs:\n    simulation_metrics: Dictionary of simulated performance metrics\n    arrival_rate: λ used in simulation\n    service_rate: μ used in simulation\n\nReturns:\n    Comparison analysis with:\n        - comparisons: Per-metric comparison\n        - mean_abs_error_pct: Average error\n        - max_error_pct: Maximum error\n        - within_10pct: bool\n        - accuracy_grade: Quality assessment',
       parameters: {
       simulation_metrics: {
           type: 'object',
           required: true,
           description: 'null',
+additionalProperties: true,
         },
       arrival_rate: {
           type: 'number',
@@ -376,18 +316,7 @@ Returns:
   ctx.tools.register(
     defineTool({
       name: 'recommend_parameters',
-      description: 'Recommend simulation parameters for target utilization
-
-Suggests appropriate arrival rate, service rate, and simulation time
-for a given target utilization level.
-
-Args:
-    target_utilization: Desired ρ (default: 0.7)
-    service_rate: Fixed μ (if None, suggests μ=10)
-    min_customers: Minimum customers to simulate
-
-Returns:
-    Recommended parameters and expected metrics',
+      description: 'Recommend simulation parameters for target utilization\n\nSuggests appropriate arrival rate, service rate, and simulation time\nfor a given target utilization level.\n\nArgs:\n    target_utilization: Desired ρ (default: 0.7)\n    service_rate: Fixed μ (if None, suggests μ=10)\n    min_customers: Minimum customers to simulate\n\nReturns:\n    Recommended parameters and expected metrics',
       parameters: {
       target_utilization: {
           type: 'number',
@@ -396,6 +325,7 @@ Returns:
       service_rate: {
           type: 'null',
           description: 'null',
+additionalProperties: true,
         },
       min_customers: {
           type: 'integer',
